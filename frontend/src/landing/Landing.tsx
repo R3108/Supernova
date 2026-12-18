@@ -36,10 +36,23 @@ import {
   SurvivalCurve,
   VisionScan,
 } from "./effects4";
+import {
+  AgeingBars,
+  BusinessLoop,
+  CashWeeks,
+  DataFlow,
+  IndustryPicker,
+  NavMenu,
+  PhoneMock,
+  RiskMatrix,
+  RouteMap,
+} from "./effects5";
+import { WORKSPACE_TABS } from "./solutions";
 import "./landing.css";
 import "./landing-v3.css";
 import "./landing-v4.css";
 import "./landing-v5.css";
+import "./landing-v6.css";
 
 const TOOL_COUNT = 128;
 const ASK_ABOUT = [
@@ -400,6 +413,53 @@ const NEW_TOOLS: CarouselItem[] = [
   { title: "Beam calculator", body: "Deflection and stress utilisation", tag: "Science", glyph: "⊥" },
 ];
 
+const PRODUCT_LINKS = [
+  { href: "#features", text: "All features" },
+  { href: "#sales", text: "Sales & customers" },
+  { href: "#strategy", text: "Strategy & operations" },
+  { href: "#ai", text: "Forecasts & AI" },
+  { href: "#automation", text: "Automation" },
+  { href: "#backoffice", text: "Back office" },
+  { href: "#music", text: "Music studio" },
+  { href: "#vision", text: "Vision lab" },
+  { href: "#science", text: "Science lab" },
+  { href: "#anywhere", text: "Voice & phone" },
+  { href: "#cyber", text: "Cyber defence" },
+];
+
+const PLATFORM = [
+  {
+    icon: "◉",
+    t: "A sign-in for everyone",
+    d: "Email and password out of the box, or Firebase for Google sign-in, verification and resets. Revoked accounts are signed out in real time.",
+  },
+  {
+    icon: "◫",
+    t: "Private by default",
+    d: "Every person's conversations, tasks and phone line are their own, with their own daily AI allowance.",
+  },
+  {
+    icon: "¤",
+    t: "Costs you can predict",
+    d: "Daily token and image budgets for the server and for each user, rate limits, and an estimated cost on every request.",
+  },
+  {
+    icon: "≣",
+    t: "Audited and observable",
+    d: "Request IDs, structured logs without message text, and an audit log for every security check, allowed or denied.",
+  },
+  {
+    icon: "⛁",
+    t: "Your database",
+    d: "SQLite out of the box with versioned migrations, so upgrades keep your data. Conversations can be deleted any time.",
+  },
+  {
+    icon: "⌘",
+    t: "An open, standard stack",
+    d: "FastAPI and a LangGraph agent, React and TypeScript, one Docker image. Read every tool, change any rule.",
+  },
+];
+
 const USE_CASES = [
   {
     role: "Founders & CEOs",
@@ -534,6 +594,18 @@ const FAQ = [
     a: "They are built for business, lab, agricultural and engineering work: trial planning, pipeline valuation, formulations, storage safety and energy. Jarvis declines requests aimed at weapons, explosives, toxins or drugs of abuse, and the storage, beam and shelf-life results are screening aids that a qualified person must confirm.",
   },
   {
+    q: "Can my whole team use Jarvis?",
+    a: "Yes. Everyone gets their own sign-in, either built-in email and password or Firebase with Google sign-in. Each person's conversations, tasks and daily AI allowance are private to them, and a revoked account is signed out straight away.",
+  },
+  {
+    q: "What does it cost to run?",
+    a: "Jarvis runs on your own server, which can be Oracle Cloud's Always Free tier. You pay OpenAI for the AI you use, capped by daily token and image budgets. A phone line also needs a Vapi account for the number and the speech.",
+  },
+  {
+    q: "Which parts of the business does it cover?",
+    a: "Finding and sizing markets, sales and pricing, delivery and operations, invoicing and collections, forecasting and fundraising, and security and compliance, plus dedicated music, vision and science labs. It gives answers and drafts; it does not post to your bank, CRM or accounting system.",
+  },
+  {
     q: "Where does my data live?",
     a: "In your own database. Conversations can be deleted at any time, and logs never contain message text unless you explicitly enable it for debugging.",
   },
@@ -598,7 +670,7 @@ function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
   }, [to]);
   return (
     <span ref={ref}>
-      {value}
+      {value.toLocaleString("en-US")}
       {suffix}
     </span>
   );
@@ -622,14 +694,12 @@ export default function Landing() {
           Jarvis
         </a>
         <nav aria-label="Sections">
-          <a href="#features">Features</a>
-          <a href="#sales">Sales</a>
-          <a href="#ai">Forecasts & AI</a>
-          <a href="#music">Music</a>
-          <a href="#vision">Vision</a>
-          <a href="#science">Science</a>
-          <a href="#cyber">Cyber</a>
+          <a href="#journey">How it runs</a>
+          <a href="#solutions">Solutions</a>
+          <NavMenu label="Products" items={PRODUCT_LINKS} />
+          <a href="#platform">Platform</a>
           <a href="#tools">Tools</a>
+          <a href="#deploy">Deploy</a>
           <a href="#faq">FAQ</a>
         </nav>
         <div className="l-nav-actions">
@@ -661,10 +731,10 @@ export default function Landing() {
               <span className="grad">listens, reasons and acts</span>.
             </h1>
             <p className="lede">
-              Ask Jarvis anything, by voice or text, in your own language. It
-              runs the numbers, researches the web with sources, plans across
-              time zones and checks your security posture, all behind
-              production-grade guardrails.
+              One workspace for the whole business: find the market, win the
+              deal, deliver, get paid, grow and stay secure. Ask by voice or
+              text in your own language, and every number comes from tested
+              code behind production-grade guardrails.
             </p>
             <p className="ask-line">
               Ask it about <RotatingWords words={ASK_ABOUT} />
@@ -687,7 +757,13 @@ export default function Landing() {
               <div>
                 <dt>Automated tests</dt>
                 <dd>
-                  <CountUp to={780} suffix="+" />
+                  <CountUp to={1700} suffix="+" />
+                </dd>
+              </div>
+              <div>
+                <dt>Workspace tabs</dt>
+                <dd>
+                  <CountUp to={WORKSPACE_TABS.length} />
                 </dd>
               </div>
               <div>
@@ -711,6 +787,19 @@ export default function Landing() {
           </div>
           <span className="sr-only">{GREETINGS.join(", ")}</span>
         </div>
+
+        {/* ------------------------------------------- end-to-end lifecycle */}
+        <section id="journey" className="l-section">
+          <header className="l-head" data-reveal>
+            <span className="kicker">End to end</span>
+            <h2>Run the whole business from one workspace</h2>
+            <p>
+              Six stages, one assistant. Pick a stage to see the tools that
+              handle it, where they live in the workspace and what you can ask.
+            </p>
+          </header>
+          <BusinessLoop />
+        </section>
 
         {/* -------------------------------------------------------- features */}
         <section id="features" className="l-section">
@@ -850,6 +939,19 @@ export default function Landing() {
             </p>
           </header>
           <ToolCarousel3D items={NEW_TOOLS} />
+        </section>
+
+        {/* ------------------------------------------------------ industries */}
+        <section id="solutions" className="l-section">
+          <header className="l-head" data-reveal>
+            <span className="kicker">Solutions</span>
+            <h2>Start where your business already is</h2>
+            <p>
+              The same {TOOL_COUNT} tools, arranged for your industry, with a
+              plan for the first week.
+            </p>
+          </header>
+          <IndustryPicker />
         </section>
 
         {/* ------------------------------------------------------- sales (3D) */}
@@ -1047,6 +1149,62 @@ export default function Landing() {
           </div>
         </section>
 
+        {/* ------------------------------------------------- back office (2D) */}
+        <section id="backoffice" className="l-section">
+          <header className="l-head" data-reveal>
+            <span className="kicker">Back office</span>
+            <h2>The back office, handled</h2>
+            <p>
+              Cash, collections, people, suppliers, routes and risk: the work
+              that keeps a business running, done from the exports you already
+              have.
+            </p>
+          </header>
+          <div className="bo-grid">
+            <CashWeeks />
+            <AgeingBars />
+            <RouteMap />
+            <RiskMatrix />
+          </div>
+          <div className="auto-cards">
+            {[
+              {
+                t: "Financial statements",
+                d: "P&L and a balance sheet that must balance, with health-rated ratios.",
+              },
+              {
+                t: "Bank statement analyzer",
+                d: "Categories, subscriptions, duplicate payments and outliers, read offline.",
+              },
+              {
+                t: "Budget vs actual",
+                d: "Sign-aware variances, what's material, and where the year will land.",
+              },
+              {
+                t: "Shift scheduler",
+                d: "Availability, skills, hour caps and rest rules, with hours shared fairly.",
+              },
+              {
+                t: "Pay bands & equity",
+                d: "Compa-ratios, pay gaps by level and the cost of fixing them.",
+              },
+              {
+                t: "Deal desk quote",
+                d: "Volume tiers, a margin floor and who has to approve the discount.",
+              },
+            ].map((c, i) => (
+              <TiltCard
+                className="auto-card"
+                key={c.t}
+                style={{ transitionDelay: `${i * 60}ms` }}
+              >
+                <h3>{c.t}</h3>
+                <p>{c.d}</p>
+              </TiltCard>
+            ))}
+          </div>
+        </section>
+
         {/* ------------------------------------------------------ music (2D) */}
         <section id="music" className="l-section split">
           <div className="split-copy" data-reveal>
@@ -1193,6 +1351,66 @@ export default function Landing() {
           </p>
         </section>
 
+        {/* --------------------------------------------------- voice & phone */}
+        <section id="anywhere" className="l-section split">
+          <div className="split-copy" data-reveal>
+            <span className="kicker">Wherever work happens</span>
+            <h2>At the desk, on the move, or on a call</h2>
+            <p className="muted">
+              The same assistant on a laptop, a phone browser or a phone call,
+              and what it promises to do lands in your task list.
+            </p>
+            <div className="channels">
+              <div className="channel">
+                <span className="ch-icon" aria-hidden="true">▤</span>
+                <div>
+                  <h3>The workspace</h3>
+                  <p>
+                    {WORKSPACE_TABS.length} tabs, from Finance to the Science lab,
+                    on desktop and phone, in light or dark.
+                  </p>
+                </div>
+              </div>
+              <div className="channel">
+                <span className="ch-icon" aria-hidden="true">◖</span>
+                <div>
+                  <h3>Voice in any language</h3>
+                  <p>
+                    Push to talk, hear the answer spoken back, and interrupt it
+                    mid-sentence like a person.
+                  </p>
+                </div>
+              </div>
+              <div className="channel">
+                <span className="ch-icon" aria-hidden="true">✆</span>
+                <div>
+                  <h3>
+                    Phone line <span className="beta">Beta</span>
+                  </h3>
+                  <p>
+                    Call Jarvis from any dialpad through a Vapi number, with a
+                    caller allowlist. Calls get quick answers: sums, the time
+                    anywhere and business days.
+                  </p>
+                </div>
+              </div>
+              <div className="channel">
+                <span className="ch-icon" aria-hidden="true">✓</span>
+                <div>
+                  <h3>Tasks that stick</h3>
+                  <p>
+                    Ask it to remember something and it lands in Tasks, marked as
+                    added by Jarvis. It can complete tasks, never delete them.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="split-visual" data-reveal>
+            <PhoneMock />
+          </div>
+        </section>
+
         {/* --------------------------------------------------------- tools */}
         <section id="tools" className="l-section">
           <header className="l-head" data-reveal>
@@ -1334,6 +1552,76 @@ export default function Landing() {
           </div>
         </section>
 
+        {/* -------------------------------------------------------- platform */}
+        <section id="platform" className="l-section">
+          <header className="l-head" data-reveal>
+            <span className="kicker">Platform</span>
+            <h2>Ready for the whole team</h2>
+            <p>
+              Accounts, privacy, budgets and audit trails are built in, so
+              Jarvis can move from one founder's laptop to the whole company.
+            </p>
+          </header>
+          <div className="platform-grid">
+            {PLATFORM.map((c, i) => (
+              <TiltCard
+                className="auto-card"
+                key={c.t}
+                style={{ transitionDelay: `${i * 60}ms` }}
+              >
+                <h3>
+                  <span aria-hidden="true">{c.icon}</span>
+                  {c.t}
+                </h3>
+                <p>{c.d}</p>
+              </TiltCard>
+            ))}
+          </div>
+          <DataFlow />
+        </section>
+
+        {/* ---------------------------------------------------------- deploy */}
+        <section id="deploy" className="l-section">
+          <header className="l-head" data-reveal>
+            <span className="kicker">Deploy</span>
+            <h2>Live on your own server in an afternoon</h2>
+            <p>
+              Run it on your computer to try it, then host it with HTTPS on a
+              free cloud server. You pay only for the AI you use.
+            </p>
+          </header>
+          <ol className="deploy-steps" data-reveal>
+            <li>
+              <h3>Add your OpenAI key</h3>
+              <p>
+                Bring your own key. The finance, forecasting, science and most
+                media tools work even without one.
+              </p>
+              <code>OPENAI_API_KEY=sk-…</code>
+            </li>
+            <li>
+              <h3>Start it with Docker</h3>
+              <p>
+                One image serves the landing page, the workspace and the API,
+                and runs its database migrations on start.
+              </p>
+              <code>docker compose up -d</code>
+            </li>
+            <li>
+              <h3>Host it free on Oracle Cloud</h3>
+              <p>
+                One script sets up an Always Free server with Caddy and a free
+                HTTPS certificate. No domain needed.
+              </p>
+              <code>.\deploy\oracle\deploy.ps1 -Ip &lt;server-ip&gt;</code>
+            </li>
+          </ol>
+          <p className="deploy-foot">
+            Then invite the team: each person signs in to their own private
+            workspace.
+          </p>
+        </section>
+
         {/* ------------------------------------------------------------ faq */}
         <section id="faq" className="l-section faq">
           <header className="l-head" data-reveal>
@@ -1349,7 +1637,7 @@ export default function Landing() {
 
         {/* ------------------------------------------------------------ cta */}
         <section className="final-cta" data-reveal>
-          <h2>Put a co-pilot on your team today</h2>
+          <h2>Run your business end to end with Jarvis</h2>
           <p>
             Open the demo workspace. The Finance, Forecasts, Automation,
             Security, Music and Science tools, and most of the Vision lab, work
