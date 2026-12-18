@@ -111,6 +111,20 @@ def rate_limit(settings: Settings, limiter: RateLimiter) -> Callable[[Request], 
     return dep
 
 
+# Tools whose JSON bodies carry base64 audio or images (see app/media.py).
+MEDIA_TOOLS = frozenset({
+    "audio_analyzer", "image_inspector", "product_photo_audit", "brand_color_check",
+    "smart_crop", "duplicate_image_finder", "creative_scorer", "vision_describe",
+    "receipt_scanner", "visual_inspection",
+})
+
+
+def _media_tool(path: str) -> bool:
+    prefix, suffix = "/api/tools/", "/run"
+    return (path.startswith(prefix) and path.endswith(suffix)
+            and path[len(prefix):-len(suffix)] in MEDIA_TOOLS)
+
+
 class RequestAdmissionMiddleware:
     """Limit inbound API bodies, including streamed/chunked and multipart requests."""
 
@@ -164,6 +178,8 @@ class RequestAdmissionMiddleware:
         limit = self.JSON_LIMIT
         if path == "/api/voice/transcribe":
             limit = self.settings.max_audio_bytes + self.MULTIPART_ALLOWANCE
+        elif _media_tool(path):
+            limit = self.settings.max_media_request_bytes
         detail = {"code": "too_large", "message": "Request body is too large."}
         lengths = Headers(scope=scope).getlist("content-length")
         if lengths:

@@ -55,11 +55,27 @@ def test_expected_builtin_tools_registered() -> None:
         "transaction_analyzer", "price_volume_mix", "pay_equity", "attrition_analyzer",
         "recruiting_funnel", "shift_scheduler", "supplier_scorecard", "abc_xyz_analysis",
         "route_optimizer", "feature_prioritizer", "ticket_triage", "deal_desk_quote",
-        "privacy_data_map", "risk_register", "process_mining", "business_health_score"}
+        "privacy_data_map", "risk_register", "process_mining", "business_health_score",
+        "audio_analyzer", "midi_composer", "harmonic_mix_planner", "lyric_analyzer",
+        "royalty_splits", "streaming_revenue", "release_planner", "catalog_valuation",
+        "tour_planner", "sync_license_quote", "image_inspector", "product_photo_audit",
+        "brand_color_check", "smart_crop", "duplicate_image_finder", "creative_scorer",
+        "color_palette_designer", "vision_describe", "receipt_scanner", "visual_inspection",
+        "clinical_trial_planner", "drug_pipeline_valuation", "diagnostic_test_evaluator",
+        "survival_analysis", "nutrition_label", "crop_planner", "molecular_calculator",
+        "reaction_stoichiometry", "solution_prep", "shelf_life_predictor",
+        "green_chemistry_scorecard", "chemical_storage_planner", "compound_lookup",
+        "unit_converter", "measurement_uncertainty", "solar_pv_designer",
+        "battery_storage_sizer", "building_energy_audit", "pipe_flow_calculator",
+        "beam_calculator"}
 
 
-# Tools whose inputs are secrets or that need a human's explicit confirmation.
-UI_ONLY = {"port_exposure_check", "jwt_inspect", "password_breach_range"}
+# Tools whose inputs are secrets, that need a human's explicit confirmation, or that take a
+# media file (audio, images) the model cannot supply.
+UI_ONLY = {"port_exposure_check", "jwt_inspect", "password_breach_range", "audio_analyzer",
+           "image_inspector", "product_photo_audit", "brand_color_check", "smart_crop",
+           "duplicate_image_finder", "creative_scorer", "vision_describe", "receipt_scanner",
+           "visual_inspection"}
 
 
 def test_ui_only_tools_hidden_from_model() -> None:

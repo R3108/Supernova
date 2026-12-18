@@ -20,6 +20,15 @@ from app.tools.builtin.business import (
     MeetingPlannerTool,
     PublicHolidaysTool,
 )
+from app.tools.builtin.chemistry import (
+    ChemicalStoragePlannerTool,
+    CompoundLookupTool,
+    GreenChemistryScorecardTool,
+    MolecularCalculatorTool,
+    ReactionStoichiometryTool,
+    ShelfLifePredictorTool,
+    SolutionPrepTool,
+)
 from app.tools.builtin.compliance import CarbonFootprintTool, ContractRiskScannerTool
 from app.tools.builtin.cyber import (
     CyberRiskQuantifierTool,
@@ -55,10 +64,41 @@ from app.tools.builtin.growth import (
     PricingOptimizerTool,
     SaasMetricsTool,
 )
+from app.tools.builtin.imaging import (
+    BrandColorCheckTool,
+    ColorPaletteDesignerTool,
+    CreativeScorerTool,
+    DuplicateImageFinderTool,
+    ImageInspectorTool,
+    ProductPhotoAuditTool,
+    SmartCropTool,
+)
+from app.tools.builtin.life_sciences import (
+    ClinicalTrialPlannerTool,
+    CropPlannerTool,
+    DiagnosticTestEvaluatorTool,
+    DrugPipelineValuationTool,
+    NutritionLabelTool,
+    SurvivalAnalysisTool,
+)
 from app.tools.builtin.market_research import (
     CompetitorLandscapeTool,
     InterviewSynthesizerTool,
     PriceSensitivityTool,
+)
+from app.tools.builtin.music import (
+    AudioAnalyzerTool,
+    HarmonicMixPlannerTool,
+    LyricAnalyzerTool,
+    MidiComposerTool,
+)
+from app.tools.builtin.music_business import (
+    CatalogValuationTool,
+    ReleasePlannerTool,
+    RoyaltySplitsTool,
+    StreamingRevenueTool,
+    SyncLicenseQuoteTool,
+    TourPlannerTool,
 )
 from app.tools.builtin.operations import BusinessDaysTool, InvoiceBuilderTool
 from app.tools.builtin.people import (
@@ -66,6 +106,15 @@ from app.tools.builtin.people import (
     PayEquityTool,
     RecruitingFunnelTool,
     ShiftSchedulerTool,
+)
+from app.tools.builtin.physics import (
+    BatteryStorageSizerTool,
+    BeamCalculatorTool,
+    BuildingEnergyAuditTool,
+    MeasurementUncertaintyTool,
+    PipeFlowCalculatorTool,
+    SolarPvDesignerTool,
+    UnitConverterTool,
 )
 from app.tools.builtin.product_ops import (
     DealDeskQuoteTool,
@@ -109,6 +158,11 @@ from app.tools.builtin.supply_chain import (
 )
 from app.tools.builtin.tasks import TaskCompleteTool, TaskCreateTool, TaskListTool
 from app.tools.builtin.utility import CalculatorTool, CurrentTimeTool
+from app.tools.builtin.vision_ai import (
+    ReceiptScannerTool,
+    VisionDescribeTool,
+    VisualInspectionTool,
+)
 from app.tools.builtin.web import WeatherTool, WikipediaTool
 from app.tools.search import WebSearchTool
 
@@ -176,6 +230,53 @@ BUILTIN_TOOLS: list[type[Tool]] = [  # type: ignore[type-arg]
     RiskRegisterTool,
     ProcessMiningTool,
     BusinessHealthTool,
+    # music creation & analysis
+    AudioAnalyzerTool,
+    MidiComposerTool,
+    HarmonicMixPlannerTool,
+    LyricAnalyzerTool,
+    # music business
+    RoyaltySplitsTool,
+    StreamingRevenueTool,
+    ReleasePlannerTool,
+    CatalogValuationTool,
+    TourPlannerTool,
+    SyncLicenseQuoteTool,
+    # vision: local image analysis
+    ImageInspectorTool,
+    ProductPhotoAuditTool,
+    BrandColorCheckTool,
+    SmartCropTool,
+    DuplicateImageFinderTool,
+    CreativeScorerTool,
+    ColorPaletteDesignerTool,
+    # vision: AI image understanding
+    VisionDescribeTool,
+    ReceiptScannerTool,
+    VisualInspectionTool,
+    # life sciences: clinical, diagnostics, food and agritech
+    ClinicalTrialPlannerTool,
+    DrugPipelineValuationTool,
+    DiagnosticTestEvaluatorTool,
+    SurvivalAnalysisTool,
+    NutritionLabelTool,
+    CropPlannerTool,
+    # chemistry
+    MolecularCalculatorTool,
+    ReactionStoichiometryTool,
+    SolutionPrepTool,
+    ShelfLifePredictorTool,
+    GreenChemistryScorecardTool,
+    ChemicalStoragePlannerTool,
+    CompoundLookupTool,
+    # physics & engineering
+    UnitConverterTool,
+    MeasurementUncertaintyTool,
+    SolarPvDesignerTool,
+    BatteryStorageSizerTool,
+    BuildingEnergyAuditTool,
+    PipeFlowCalculatorTool,
+    BeamCalculatorTool,
     # research & market intelligence
     ScholarlySearchTool,
     CompanyFinancialsTool,

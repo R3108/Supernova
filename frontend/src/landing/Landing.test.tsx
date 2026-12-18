@@ -12,7 +12,7 @@ describe("Landing", () => {
     const ctas = screen.getAllByRole("link", { name: /workspace/i });
     expect(ctas.length).toBeGreaterThanOrEqual(2);
     ctas.forEach((a) => expect(a).toHaveAttribute("href", "/app"));
-    for (const id of ["features", "how", "architecture", "new", "sales", "strategy", "ai", "automation", "tools", "usecases", "cyber", "security", "faq"]) {
+    for (const id of ["features", "how", "architecture", "new", "sales", "strategy", "ai", "automation", "music", "vision", "science", "tools", "usecases", "cyber", "security", "faq"]) {
       expect(document.getElementById(id)).not.toBeNull();
     }
   });
@@ -28,16 +28,16 @@ describe("Landing", () => {
 
   it("advertises the right tool count, and the groups add up to it", () => {
     render(<Landing />);
-    expect(screen.getByRole("heading", { name: "88 tools, one assistant" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "128 tools, one assistant" })).toBeInTheDocument();
     const listed = Array.from(document.querySelectorAll(".tool-group li")).length;
-    expect(listed).toBe(88);
+    expect(listed).toBe(128);
   });
 
   it("gives screen readers the 3D carousel as a plain list", () => {
     render(<Landing />);
-    expect(screen.getByText(/Lead scoring: Fit × intent/)).toBeInTheDocument();
-    expect(screen.getByText(/Carbon footprint: Scope 1–3/)).toBeInTheDocument();
-    expect(screen.getByText(/Price sensitivity: Van Westendorp/)).toBeInTheDocument();
+    expect(screen.getByText(/Audio analyzer: LUFS, true peak/)).toBeInTheDocument();
+    expect(screen.getByText(/Receipt scanner: Line items, tax and totals/)).toBeInTheDocument();
+    expect(screen.getByText(/Molecular calculator: Formula, molar mass/)).toBeInTheDocument();
   });
 
   it("flip cards toggle with keyboard/tap and expose state", async () => {
@@ -67,7 +67,7 @@ describe("Landing", () => {
     expect(screen.getByRole("img", { name: /Automation flow/ })).toBeInTheDocument();
     expect(screen.getByLabelText(/suspicious email being scanned/)).toBeInTheDocument();
     expect(screen.getByLabelText(/Anomaly detection illustration/)).toBeInTheDocument();
-    for (const name of [/Cohort retention illustration/, /NPS illustration/, /Project risk illustration/, /Market sizing illustration/, /Carbon footprint illustration/, /Contract scanner illustration/]) {
+    for (const name of [/Cohort retention illustration/, /NPS illustration/, /Project risk illustration/, /Market sizing illustration/, /Carbon footprint illustration/, /Contract scanner illustration/, /Audio analyzer illustration/, /Royalty splits illustration/, /Visual inspection illustration/, /Molecular calculator illustration/, /Survival analysis illustration/, /Solar PV designer illustration/]) {
       expect(screen.getByRole("img", { name })).toBeInTheDocument();
     }
   });

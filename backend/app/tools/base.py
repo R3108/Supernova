@@ -62,6 +62,7 @@ class ToolContext:
     db: Any = None  # app.db.Database
     search: Any = None  # app.tools.search.SearchProvider
     security: Any = None  # app.security_lab.SecurityService
+    vision: Any = None  # app.vision.VisionService (AI image understanding)
     extras: dict[str, Any] = field(default_factory=dict)
 
     def need(self, name: str) -> Any:

@@ -56,6 +56,15 @@ const GovernanceView = lazy(() =>
     default: m.GovernanceView,
   })),
 );
+const MusicView = lazy(() =>
+  import("./components/MusicView").then((m) => ({ default: m.MusicView })),
+);
+const VisionView = lazy(() =>
+  import("./components/VisionView").then((m) => ({ default: m.VisionView })),
+);
+const ScienceView = lazy(() =>
+  import("./components/ScienceView").then((m) => ({ default: m.ScienceView })),
+);
 const PhoneView = lazy(() =>
   import("./components/PhoneView").then((m) => ({ default: m.PhoneView })),
 );
@@ -83,6 +92,9 @@ type View =
   | "strategy"
   | "people"
   | "governance"
+  | "music"
+  | "vision"
+  | "science"
   | "research"
   | "insights"
   | "automation"
@@ -98,6 +110,9 @@ const VIEWS: { id: View; label: string }[] = [
   { id: "strategy", label: "Strategy & ops" },
   { id: "people", label: "People & supply chain" },
   { id: "governance", label: "Product & governance" },
+  { id: "music", label: "Music studio" },
+  { id: "vision", label: "Vision lab" },
+  { id: "science", label: "Science lab" },
   { id: "research", label: "Research" },
   { id: "insights", label: "Forecasts & AI" },
   { id: "automation", label: "Automation" },
@@ -415,6 +430,12 @@ export default function App() {
               <PeopleSupplyView />
             ) : view === "governance" ? (
               <GovernanceView />
+            ) : view === "music" ? (
+              <MusicView />
+            ) : view === "vision" ? (
+              <VisionView />
+            ) : view === "science" ? (
+              <ScienceView />
             ) : view === "sales" ? (
               <SalesView />
             ) : view === "strategy" ? (

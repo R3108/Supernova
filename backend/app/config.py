@@ -61,7 +61,7 @@ class Settings(BaseSettings):
     # USD per 1M tokens, used only for cost *estimates* in usage records.
     price_input_per_mtok: float = 0.10
     price_output_per_mtok: float = 0.50
-    prompt_version: str = "v8"
+    prompt_version: str = "v10"
 
     # --- Voice ----------------------------------------------------------------------------
     max_audio_bytes: int = 10 * 1024 * 1024
@@ -71,6 +71,16 @@ class Settings(BaseSettings):
     user_daily_stt_bytes: int = Field(default=32 * 1024 * 1024, ge=0)
     daily_tts_chars: int = Field(default=200_000, ge=0)
     user_daily_tts_chars: int = Field(default=40_000, ge=0)
+
+    # --- Music & vision media ------------------------------------------------------------
+    # Media tools (audio_analyzer, the image tools) take base64 media in their JSON body; the
+    # browser downsizes it first. This caps those request bodies only; other JSON stays 2 MB.
+    max_media_request_bytes: int = Field(default=12 * 1024 * 1024, ge=2_000_000,
+                                         le=64 * 1024 * 1024)
+    # AI vision (vision_describe, receipt_scanner, visual_inspection): one unit per image.
+    vision_model: str = "gpt-4.1-mini"
+    daily_vision_images: int = Field(default=500, ge=0)
+    user_daily_vision_images: int = Field(default=60, ge=0)
 
     # --- Authentication ---------------------------------------------------------------------
     # auto: firebase when FIREBASE_PROJECT_ID is set, else token when JARVIS_ACCESS_TOKEN is

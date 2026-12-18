@@ -3,7 +3,7 @@
 A multilingual voice and chat assistant for founders and small-business operators, with a
 landing page at `/` and the workspace at `/app`.
 
-**88 tools.** Each has a strict schema and tests proving it never runs on missing arguments.
+**128 tools.** Each has a strict schema and tests proving it never runs on missing arguments.
 
 | Group | Tools |
 |---|---|
@@ -21,11 +21,21 @@ landing page at `/` and the workspace at `/app`.
 | Operations | currency conversion (ECB rates), meeting planner (time zones and DST), public holidays, business days, invoice builder (prints to PDF), calculator, world clock |
 | Productivity | tasks: create, list, complete. Stored in your database; the assistant cannot delete them. |
 | Research & market intelligence | scholarly papers (OpenAlex: citations, free full texts, publishing momentum, topics), public company financials (SEC EDGAR XBRL: growth, margins, FCF, Rule of 40), legal entity / KYB check (GLEIF LEI register: status, parents, red flags), open-source traction (GitHub commit momentum and health score, npm and PyPI downloads), attention trends (Wikipedia pageviews: momentum, seasonality, share of attention), country market scan (World Bank, weighted digital / consumer / B2B score), App Store competitors (ratings share, update cadence, vulnerable incumbents), Van Westendorp price sensitivity with Newton-Miller-Smith, customer interview synthesis (themes, pains, workarounds, willingness to pay, saturation), competitor landscape (table stakes, white space, value frontier), plus web search and news (OpenAI, Tavily or Brave), Wikipedia and weather |
+| Music studio | audio analyzer (ITU-R BS.1770 integrated loudness, loudness range, 4× oversampled true peak, playback gain on Spotify / Apple Music / YouTube / Amazon / Tidal / Deezer, tempo, key with Camelot code, stereo and mono safety, tonal balance, energy map), MIDI composer (genre and mood progressions or your own roman numerals, voice-led chords, bass, melody and drums as a downloadable .mid), harmonic DJ set planner (Camelot-wheel and tempo-aware ordering with an energy arc), lyric analyzer (rhyme schemes per section, syllable flow, hooks, explicit-content flags), royalty splits (writer / publisher / master, advance recoupment), streaming revenue (per-platform rates, streams needed for a goal), release planner (backward schedule, focus singles, pitch deadlines, budget split, calendar file), catalog valuation (decay-adjusted DCF and market multiples), tour planner (guarantee / door / versus deals, routing, break-even tickets), sync licence quote (media, term, territory, exclusivity) |
+| Vision lab | image inspector (quality grade, sharpness, exposure, noise, palette, camera and GPS metadata, format fit per channel, metadata-free copy), product photo audit (Amazon, Shopify, Etsy, eBay, Google Shopping rules: white background, fill, centring, resolution), brand colour check (CIEDE2000 against your palette), smart crop (saliency-based crops for 1:1, 4:5, 9:16, 16:9, 1.91:1), duplicate image finder (perceptual hashes), ad creative scorer (contrast, focal point, clutter, copy space, thumbnail legibility, placement fit), colour palette designer (OKLCH harmonies, 50–900 scales, WCAG contrast, colour-blindness check, CSS variables); with the AI vision model: image understanding (caption, alt text, objects, visible text, brand safety, listing copy), receipt and invoice scanner (line items, tax, arithmetic checks, expense category, CSV row), visual inspection against your own checklist |
+| Life sciences | clinical trial planner (sample size for proportions, means and time-to-event with Schoenfeld events, dropout, enrolment timeline, budget, what-ifs), drug pipeline valuation (rNPV with BIO/Informa phase success rates, launch ramp, loss of exclusivity, royalties, readout uplift, peak funding need), diagnostic test evaluator (Wilson intervals, PPV/NPV at any prevalence, likelihood ratios, screening cost per case), survival analysis (Kaplan-Meier, Greenwood intervals, medians, log-rank, hazard ratio; also for churn and failures), nutrition label (FDA rounding and %DV, EU per-100 g, UK traffic lights, allergens, claims, food cost), crop planner (nutrient budget to DAP/urea/potash, FAO-56 water need, margin, break-even yield) |
+| Chemistry | molecular calculator (IUPAC weights, groups and hydrates, mass %, monoisotopic mass, unsaturation, empirical/molecular formula), reaction stoichiometry (exact balancing, limiting reagent, yields, atom economy, E-factor, cost per kg), solution and buffer prep (molarity, C1V1, serial dilutions, Henderson-Hasselbalch with temperature-corrected pKa and capacity), shelf-life predictor (zero/first-order fits, Arrhenius with a 95% bound, Q10, ICH zones), green chemistry scorecard (PMI, E-factor vs sector, CHEM21-style solvent classes and swaps, A-E grade), chemical storage planner (storage groups, incompatible pairs per location, flammable limits), compound lookup (PubChem properties, Lipinski and Veber screens) |
+| Physics & engineering | unit converter (dimensional analysis, prefixes, compound and imperial units, temperatures), measurement uncertainty (GUM budget, Welch-Satterthwaite, Monte Carlo check), solar PV designer (sizing, performance ratio, degradation, payback, NPV, IRR, LCOE, CO2), battery storage sizer (peak shaving, time-of-use arbitrage and solar self-consumption dispatch per size, cycles, NPV), building energy audit (UA + ventilation heat loss, degree-day cost and CO2, upgrade paybacks, heat-pump switch), pipe and pump calculator (Darcy-Weisbach with Colebrook, fittings, pump energy cost per pipe size), beam calculator (shear, moment, deflection and stress for simply supported, cantilever and fixed beams) |
 | Security lab (defensive) | phishing & invoice-fraud analyzer (offline), look-alike domain monitor (registered domains only), security posture assessment (CIS-mapped), cyber risk quantifier (ALE, ROSI), email spoofing check, website headers and TLS, port exposure, JWT inspector, password breach check |
 
-All forecasting, sales, strategy, operations, finance-ops, people, supply-chain, product, governance, automation, market-research and cyber-scoring tools are pure, deterministic Python (no extra
+All forecasting, sales, strategy, operations, finance-ops, people, supply-chain, product, governance, automation, market-research, cyber-scoring and science tools (except the PubChem lookup) are pure, deterministic Python (no extra
 dependencies; simulations take a seed), so they work without an OpenAI key and are fully
-unit-tested.
+unit-tested. The music tools and the first seven vision tools also run locally (NumPy and Pillow);
+audio is decoded in the browser and sent as a 16 kHz WAV, images are resized in the browser, and
+the media tools accept request bodies up to `JARVIS_MAX_MEDIA_REQUEST_BYTES` (12 MB). Image
+understanding, the receipt scanner and visual inspection call the OpenAI vision model
+(`JARVIS_VISION_MODEL`, default `gpt-4.1-mini`) and count one image each against
+`JARVIS_DAILY_VISION_IMAGES` (500) and `JARVIS_USER_DAILY_VISION_IMAGES` (60).
 
 **Accounts.** Email + password sign-in works out of the box (built-in accounts, nothing to
 set up), or use Firebase Authentication for Google sign-in, email verification and password
@@ -104,7 +114,7 @@ itself at http://127.0.0.1:8000.
 
 ```powershell
 cd backend
-.venv\Scripts\pytest -q                 # 601 tests, OpenAI mocked, no network
+.venv\Scripts\pytest -q                 # 1,500+ tests, OpenAI mocked, no network
 .venv\Scripts\ruff check . ; .venv\Scripts\mypy app
 
 # Live tests against the real OpenAI API (costs a fraction of a cent):

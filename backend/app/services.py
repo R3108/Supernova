@@ -21,6 +21,7 @@ from app.tools.builtin import BUILTIN_TOOLS
 from app.tools.registry import ToolRegistry
 from app.tools.search import SearchProvider, build_search_provider
 from app.users import UserStore
+from app.vision import OpenAIVision, VisionProvider, VisionService
 from app.voice import OpenAIVoice, VoiceProvider, VoiceService
 
 
@@ -64,6 +65,7 @@ class Services:
     # Factories let tests inject fakes without monkeypatching.
     llm_factory: Callable[[], LLMClient] | None = None
     voice_factory: Callable[[], VoiceProvider] | None = None
+    vision_factory: Callable[[], VisionProvider] | None = None
     search: SearchProvider | None = None
     security: SecurityService | None = None
     # Verifies sign-ins: Firebase ID tokens or built-in account sessions. None when the
@@ -75,6 +77,7 @@ class Services:
     _llm: LLMClient | None = field(default=None, repr=False)
     _engine: AgentEngine | None = field(default=None, repr=False)
     _voice: VoiceService | None = field(default=None, repr=False)
+    _vision: VisionService | None = field(default=None, repr=False)
 
     def __post_init__(self) -> None:
         self.users = UserStore(self.db)
@@ -97,6 +100,7 @@ class Services:
                            conversation_id=conversation_id, client_ip=client_ip,
                            user_id=user_id,
                            db=self.db, search=self.search, security=self.security,
+                           vision=self.vision(),
                            extras=self._tool_secrets())
 
     def _tool_secrets(self) -> dict[str, str]:
@@ -130,6 +134,21 @@ class Services:
                 provider = OpenAIVoice(self.settings, raw)
             self._voice = VoiceService(self.settings, self.db, provider)
         return self._voice
+
+    def vision(self) -> VisionService | None:
+        """AI vision for image tools; None (tools report "unavailable") without OpenAI."""
+        if self._vision is None:
+            if self.vision_factory:
+                provider: VisionProvider = self.vision_factory()
+            elif self.llm_factory is None and self.settings.openai_configured:
+                raw = getattr(self.llm(), "raw", None)
+                if not isinstance(raw, openai.AsyncOpenAI):
+                    return None
+                provider = OpenAIVision(raw, self.settings.vision_model)
+            else:
+                return None
+            self._vision = VisionService(self.settings, self.db, provider)
+        return self._vision
 
     async def close(self) -> None:
         await self.http.aclose()

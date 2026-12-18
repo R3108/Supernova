@@ -28,11 +28,20 @@ import {
   NpsGauge,
   PertSim,
 } from "./effects3";
+import {
+  AudioMeter,
+  MoleculeCard,
+  RoyaltySplit,
+  SolarArc,
+  SurvivalCurve,
+  VisionScan,
+} from "./effects4";
 import "./landing.css";
 import "./landing-v3.css";
 import "./landing-v4.css";
+import "./landing-v5.css";
 
-const TOOL_COUNT = 88;
+const TOOL_COUNT = 128;
 const ASK_ABOUT = [
   "cash runway",
   "which leads to call first",
@@ -48,6 +57,13 @@ const ASK_ABOUT = [
   "a vendor contract",
   "build vs buy",
   "your carbon footprint",
+  "your master's loudness",
+  "royalty splits",
+  "a product photo",
+  "a receipt",
+  "a clinical trial budget",
+  "a buffer recipe",
+  "a solar payback",
 ];
 
 const GREETINGS = [
@@ -130,9 +146,24 @@ const FEATURES: { title: string; body: string; icon: ReactNode }[] = [
     body: "Staffing by Erlang C, working capital levers, SaaS spend audits, contract clause review and a Scope 1–3 carbon estimate.",
     icon: <LeafIcon />,
   },
+  {
+    title: "A music studio and label desk",
+    body: "Loudness, tempo and key from your master, MIDI sketches, DJ set order, royalty splits, streaming payouts, release and tour plans.",
+    icon: <NoteIcon />,
+  },
+  {
+    title: "Vision for products and paperwork",
+    body: "Audit product photos, check brand colours, crop for every channel, find duplicates, read receipts and spot visible defects.",
+    icon: <EyeIcon />,
+  },
+  {
+    title: "A science and engineering bench",
+    body: "Trial budgets and rNPV, molar masses and buffer recipes, shelf life, solar and battery sizing, energy audits and beam checks.",
+    icon: <FlaskIcon />,
+  },
 ];
 
-// Mirrors the backend registry (88 tools). Grouped for people, not 1:1 with tool names.
+// Mirrors the backend registry (128 tools). Grouped for people, not 1:1 with tool names.
 const TOOL_GROUPS: ToolCluster[] = [
   {
     label: "Finance",
@@ -228,6 +259,71 @@ const TOOL_GROUPS: ToolCluster[] = [
     ],
   },
   {
+    label: "Music",
+    tools: [
+      "Audio analyzer (LUFS, BPM, key)",
+      "MIDI composer",
+      "Harmonic DJ set planner",
+      "Lyric analyzer",
+      "Royalty splits",
+      "Streaming revenue",
+      "Release planner",
+      "Catalog valuation",
+      "Tour planner",
+      "Sync licence quote",
+    ],
+  },
+  {
+    label: "Vision",
+    tools: [
+      "Image inspector",
+      "Product photo audit",
+      "Brand colour check",
+      "Smart crop",
+      "Duplicate image finder",
+      "Ad creative scorer",
+      "Colour palette designer",
+      "AI image understanding",
+      "Receipt & invoice scanner",
+      "Visual inspection",
+    ],
+  },
+  {
+    label: "Life sciences",
+    tools: [
+      "Clinical trial planner",
+      "Drug pipeline valuation (rNPV)",
+      "Diagnostic test evaluator",
+      "Survival analysis",
+      "Nutrition label",
+      "Crop planner",
+    ],
+  },
+  {
+    label: "Chemistry",
+    tools: [
+      "Molecular calculator",
+      "Reaction stoichiometry",
+      "Solution & buffer prep",
+      "Shelf-life predictor",
+      "Green chemistry scorecard",
+      "Chemical storage planner",
+      "Compound lookup (PubChem)",
+    ],
+  },
+  {
+    label: "Physics & engineering",
+    tools: [
+      "Unit converter",
+      "Measurement uncertainty",
+      "Solar PV designer",
+      "Battery storage sizer",
+      "Building energy audit",
+      "Pipe & pump calculator",
+      "Beam calculator",
+    ],
+  },
+  {
     label: "Automation",
     tools: [
       "Approval & routing rules",
@@ -287,96 +383,21 @@ const TOOL_GROUPS: ToolCluster[] = [
 ];
 
 const NEW_TOOLS: CarouselItem[] = [
-  {
-    title: "Scholarly search",
-    body: "Most-cited papers, free full texts, field momentum",
-    tag: "Research",
-    glyph: "❡",
-  },
-  {
-    title: "Company financials",
-    body: "SEC filings: growth, margins, Rule of 40",
-    tag: "Research",
-    glyph: "▥",
-  },
-  {
-    title: "KYB entity check",
-    body: "LEI register, parents and red flags",
-    tag: "Research",
-    glyph: "⚖",
-  },
-  {
-    title: "Open-source traction",
-    body: "Stars, commit momentum, downloads",
-    tag: "Research",
-    glyph: "⑂",
-  },
-  {
-    title: "Attention trends",
-    body: "Interest over time, seasonality, share",
-    tag: "Research",
-    glyph: "∿",
-  },
-  {
-    title: "Country scan",
-    body: "Rank markets on World Bank data",
-    tag: "Research",
-    glyph: "◍",
-  },
-  {
-    title: "App Store competitors",
-    body: "Ratings share and vulnerable incumbents",
-    tag: "Research",
-    glyph: "▣",
-  },
-  {
-    title: "Price sensitivity",
-    body: "Van Westendorp range and revenue-max price",
-    tag: "Research",
-    glyph: "¤",
-  },
-  {
-    title: "Interview synthesis",
-    body: "Themes, pains and saturation from your notes",
-    tag: "Research",
-    glyph: "❝",
-  },
-  {
-    title: "Competitor landscape",
-    body: "Table stakes, white space, value frontier",
-    tag: "Research",
-    glyph: "⌖",
-  },
-  {
-    title: "Lead scoring",
-    body: "Fit × intent with reasons and a next step",
-    tag: "Sales",
-    glyph: "◎",
-  },
-  {
-    title: "Decision matrix",
-    body: "Weighted scores and how fragile the winner is",
-    tag: "Strategy",
-    glyph: "⊞",
-  },
-  {
-    title: "Market sizing",
-    body: "TAM · SAM · SOM, both ways",
-    tag: "Strategy",
-    glyph: "◉",
-  },
-  {
-    title: "Contract scanner",
-    body: "Risky clauses, flagged offline",
-    tag: "Compliance",
-    glyph: "§",
-  },
-  {
-    title: "Carbon footprint",
-    body: "Scope 1–3 estimate and levers",
-    tag: "ESG",
-    glyph: "❦",
-  },
+  { title: "Audio analyzer", body: "LUFS, true peak, BPM and key from your master", tag: "Music", glyph: "♫" },
+  { title: "MIDI composer", body: "Chords, bass, melody and drums as a .mid file", tag: "Music", glyph: "♩" },
+  { title: "Royalty splits", body: "Writers, publishers and masters, after fees", tag: "Music", glyph: "◔" },
+  { title: "Catalog valuation", body: "Track-age decay, DCF and a revenue multiple", tag: "Music", glyph: "▤" },
+  { title: "Tour planner", body: "Show-by-show deals, profit and break-even", tag: "Music", glyph: "⇄" },
+  { title: "Product photo audit", body: "Marketplace rules: size, background, framing", tag: "Vision", glyph: "▣" },
+  { title: "Brand colour check", body: "On-brand coverage and colours to fix", tag: "Vision", glyph: "◐" },
+  { title: "Receipt scanner", body: "Line items, tax and totals, reconciled", tag: "Vision", glyph: "⎙" },
+  { title: "Visual inspection", body: "Pass or fail against your own checklist", tag: "Vision", glyph: "⌕" },
+  { title: "Clinical trial planner", body: "Sample size, enrolment timeline and budget", tag: "Science", glyph: "✚" },
+  { title: "Drug pipeline rNPV", body: "Phase-by-phase odds priced into one value", tag: "Science", glyph: "⚕" },
+  { title: "Molecular calculator", body: "Formula, molar mass and composition", tag: "Science", glyph: "⌬" },
+  { title: "Solution prep", body: "Dilutions and buffer recipes by the gram", tag: "Science", glyph: "⚗" },
+  { title: "Solar PV designer", body: "Yield, savings, payback and IRR", tag: "Science", glyph: "☀" },
+  { title: "Beam calculator", body: "Deflection and stress utilisation", tag: "Science", glyph: "⊥" },
 ];
 
 const USE_CASES = [
@@ -434,6 +455,33 @@ const USE_CASES = [
       "Reorder points and staffing that hit service levels",
     ],
   },
+  {
+    role: "Artists, labels & managers",
+    icon: "♫",
+    points: [
+      "Masters checked against every platform's loudness",
+      "Splits, streaming payouts and sync quotes in one place",
+      "Release calendars and tours that break even",
+    ],
+  },
+  {
+    role: "E-commerce & brand teams",
+    icon: "◐",
+    points: [
+      "Product photos that pass marketplace rules first time",
+      "Creatives scored and cropped for every channel",
+      "Receipts turned into bookkeeping rows",
+    ],
+  },
+  {
+    role: "Labs, R&D & engineering",
+    icon: "⌬",
+    points: [
+      "Trial budgets and pipeline values the board can follow",
+      "Buffers, yields and shelf life without a spreadsheet",
+      "Solar, battery and energy upgrades ranked by payback",
+    ],
+  },
 ];
 
 const FAQ = [
@@ -476,6 +524,14 @@ const FAQ = [
   {
     q: "Is the contract scanner legal advice?",
     a: "No. It is an offline pattern review that flags clauses worth a second look, such as auto-renewals, uncapped indemnities and one-sided changes. The text is never sent to the AI model. Use a lawyer for anything material.",
+  },
+  {
+    q: "Are my songs and images sent to the AI?",
+    a: "Audio analysis, MIDI and the image checks (photo audit, brand colours, cropping, duplicates, creative scoring and palettes) run on your Jarvis server. Only AI image understanding, the receipt scanner and visual inspection send the image to OpenAI's vision model, and each account has a daily image allowance.",
+  },
+  {
+    q: "Could the science tools be misused?",
+    a: "They are built for business, lab, agricultural and engineering work: trial planning, pipeline valuation, formulations, storage safety and energy. Jarvis declines requests aimed at weapons, explosives, toxins or drugs of abuse, and the storage, beam and shelf-life results are screening aids that a qualified person must confirm.",
   },
   {
     q: "Where does my data live?",
@@ -568,9 +624,10 @@ export default function Landing() {
         <nav aria-label="Sections">
           <a href="#features">Features</a>
           <a href="#sales">Sales</a>
-          <a href="#strategy">Strategy</a>
           <a href="#ai">Forecasts & AI</a>
-          <a href="#automation">Automation</a>
+          <a href="#music">Music</a>
+          <a href="#vision">Vision</a>
+          <a href="#science">Science</a>
           <a href="#cyber">Cyber</a>
           <a href="#tools">Tools</a>
           <a href="#faq">FAQ</a>
@@ -785,11 +842,11 @@ export default function Landing() {
         <section id="new" className="l-section">
           <header className="l-head" data-reveal>
             <span className="kicker">New</span>
-            <h2>10 new research tools, from evidence to positioning</h2>
+            <h2>40 new tools for studios, storefronts and labs</h2>
             <p>
-              Papers, public comps, due diligence, demand signals and pricing
-              research, alongside the sales and strategy tools. Hover to pause
-              the carousel.
+              A music studio with a label desk, a vision lab for product photos
+              and paperwork, and a science bench for life sciences, chemistry
+              and engineering. Hover to pause the carousel.
             </p>
           </header>
           <ToolCarousel3D items={NEW_TOOLS} />
@@ -990,6 +1047,152 @@ export default function Landing() {
           </div>
         </section>
 
+        {/* ------------------------------------------------------ music (2D) */}
+        <section id="music" className="l-section split">
+          <div className="split-copy" data-reveal>
+            <span className="kicker">Music studio</span>
+            <h2>From the mixing desk to the royalty statement</h2>
+            <p className="muted">
+              Drop in a master and Jarvis measures it the way the platforms do,
+              then runs the business side: who gets paid what, what a million
+              streams is really worth, and when to pitch, release and tour.
+            </p>
+            <ul className="mini-list">
+              <li>
+                <b>Audio analyzer</b> with BS.1770 loudness, true peak, tempo,
+                key and how loud each platform will play it
+              </li>
+              <li>
+                <b>MIDI composer and DJ set planner</b> for ideas and smooth,
+                key-compatible transitions
+              </li>
+              <li>
+                <b>Splits, payouts and sync quotes</b> that writers, labels and
+                managers can all check
+              </li>
+            </ul>
+          </div>
+          <div className="split-visual" data-reveal>
+            <AudioMeter />
+          </div>
+        </section>
+        <section className="l-section fx-row music-second">
+          <RoyaltySplit />
+          <div className="auto-cards two">
+            {[
+              {
+                t: "Release planner",
+                d: "Works back from release day: mastering, delivery, the editorial pitch window, pre-saves and a calendar file.",
+              },
+              {
+                t: "Catalog valuation",
+                d: "Track-age decay, discounted cash flow and a trailing multiple, with a sensitivity table buyers recognise.",
+              },
+              {
+                t: "Tour planner",
+                d: "Guarantees, door splits and merch, show by show, with the sell-through each show needs to break even.",
+              },
+              {
+                t: "Sync licence quote",
+                d: "Low, mid and high fees per side for ads, film, games and social, by term, territory and exclusivity.",
+              },
+            ].map((c, i) => (
+              <TiltCard
+                className="auto-card"
+                key={c.t}
+                style={{ transitionDelay: `${i * 70}ms` }}
+              >
+                <h3>{c.t}</h3>
+                <p>{c.d}</p>
+              </TiltCard>
+            ))}
+          </div>
+        </section>
+
+        {/* ------------------------------------------------------ vision (2D) */}
+        <section id="vision" className="l-section split reverse">
+          <div className="split-visual" data-reveal>
+            <VisionScan />
+          </div>
+          <div className="split-copy" data-reveal>
+            <span className="kicker">Vision lab</span>
+            <h2>Every product photo, checked before it goes live</h2>
+            <p className="muted">
+              Marketplace rules, brand colours, crops for every channel and
+              duplicates across the catalogue are checked on your own server.
+              When you need it, AI vision reads receipts and inspects photos
+              against your own checklist.
+            </p>
+            <ul className="mini-list">
+              <li>
+                <b>Product photo audit</b> for Amazon, Shopify, Etsy, eBay and
+                Google Shopping
+              </li>
+              <li>
+                <b>Ad creative scorer</b> ranks up to six variants and lists the
+                fixes
+              </li>
+              <li>
+                <b>Receipt scanner</b> reconciles the arithmetic and gives you a
+                CSV row
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        {/* ----------------------------------------------------- science (2D) */}
+        <section id="science" className="l-section">
+          <header className="l-head" data-reveal>
+            <span className="kicker">Science lab</span>
+            <h2>Life sciences, chemistry and engineering, priced like a business</h2>
+            <p>
+              Plan the trial and value the pipeline, weigh out the buffer and
+              predict the shelf life, then size the solar array and check the
+              beam. Every number comes from tested code with its assumptions
+              shown.
+            </p>
+          </header>
+          <div className="fx-row three">
+            <MoleculeCard />
+            <SurvivalCurve />
+            <SolarArc />
+          </div>
+          <div className="auto-cards">
+            {[
+              {
+                t: "Clinical trial planner",
+                d: "Sample size at your power and alpha, dropout, enrolment by site and the total budget.",
+              },
+              {
+                t: "Drug pipeline rNPV",
+                d: "Phase success odds, costs and launch ramp priced into one risk-adjusted value.",
+              },
+              {
+                t: "Chemical storage planner",
+                d: "Storage groups and incompatible pairs kept together, flagged before an inspection does.",
+              },
+              {
+                t: "Building energy audit",
+                d: "Heat loss, yearly energy and CO₂, and upgrades ranked by payback, heat pump included.",
+              },
+            ].map((c, i) => (
+              <TiltCard
+                className="auto-card"
+                key={c.t}
+                style={{ transitionDelay: `${i * 70}ms` }}
+              >
+                <h3>{c.t}</h3>
+                <p>{c.d}</p>
+              </TiltCard>
+            ))}
+          </div>
+          <p className="science-note">
+            For legitimate lab, clinical-business, agricultural and engineering
+            work only. Jarvis won&apos;t help with weapons, toxins or drugs of
+            abuse.
+          </p>
+        </section>
+
         {/* --------------------------------------------------------- tools */}
         <section id="tools" className="l-section">
           <header className="l-head" data-reveal>
@@ -1148,8 +1351,9 @@ export default function Landing() {
         <section className="final-cta" data-reveal>
           <h2>Put a co-pilot on your team today</h2>
           <p>
-            Open the demo workspace. The Finance, Forecasts, Automation and
-            Security tools work even before you add an API key.
+            Open the demo workspace. The Finance, Forecasts, Automation,
+            Security, Music and Science tools, and most of the Vision lab, work
+            even before you add an API key.
           </p>
           <a className="btn primary lg" href="/app">
             Open the workspace
@@ -1301,6 +1505,35 @@ function GearIcon() {
           />
         ))}
       </g>
+    </svg>
+  );
+}
+function NoteIcon() {
+  return (
+    <svg viewBox="0 0 48 48" className="i-note" aria-hidden="true">
+      <path d="M18 34 V12 L38 8 V30" />
+      <ellipse cx="13" cy="34" rx="5" ry="4" />
+      <ellipse cx="33" cy="30" rx="5" ry="4" />
+      <path className="ping" d="M42 14 q4 4 0 8" />
+    </svg>
+  );
+}
+function EyeIcon() {
+  return (
+    <svg viewBox="0 0 48 48" className="i-eye" aria-hidden="true">
+      <path d="M4 24 C12 12, 36 12, 44 24 C36 36, 12 36, 4 24 Z" />
+      <circle className="pupil" cx="24" cy="24" r="6" />
+      <path className="frame" d="M6 10 V6 H10 M38 6 H42 V10 M42 38 V42 H38 M10 42 H6 V38" />
+    </svg>
+  );
+}
+function FlaskIcon() {
+  return (
+    <svg viewBox="0 0 48 48" className="i-flask" aria-hidden="true">
+      <path d="M19 6 H29 M21 6 V18 L9 38 C8 41 10 43 13 43 H35 C38 43 40 41 39 38 L27 18 V6" />
+      <path className="liquid" d="M14 32 H34 L38 39 C38.6 40.4 37.6 41 36 41 H12 C10.4 41 9.4 40.4 10 39 Z" />
+      <circle className="bub b1" cx="21" cy="34" r="1.6" />
+      <circle className="bub b2" cx="27" cy="36" r="1.2" />
     </svg>
   );
 }
